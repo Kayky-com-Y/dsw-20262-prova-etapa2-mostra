@@ -30,7 +30,7 @@
             <div class="usuario">
                 {% if user.is_authenticated %}
                     <!-- Estado 2: usuário logado -->
-                    <span>Olá, <strong>nome do usuário</strong></span>
+                    <span>Olá, <strong>{{ user.get_username }}</strong></span>
                     <form method="post" action="{% url 'contas:logout' %}" style="display:inline">
                         {% csrf_token %}
                         <button class="botao secundario" type="submit">Sair</button>
