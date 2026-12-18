@@ -128,3 +128,14 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
+LOGIN_URL = "contas:login"
+LOGIN_REDIRECT_URL = "projetos:index"
+LOGOUT_REDIRECT_URL = "contas:login"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]

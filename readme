@@ -1,0 +1,4 @@
+1) E) Porque os validations não mudam o banco de dados, somente as regras do que sera aceito nos models e consequentimente, mudando as regras os validations tambem operam no admin, mesmo colocando eles só nos models.
+2) E) O {% csrf_token %} impede ataques maliciosos e ele é obrigatorio para um formulario (sem ele a pagina retorna um erro)
+4) f) O post asegura que o usuario quer apagar auele objeto, pois se foce por meio de uma simples url, qualquer um ou qualquer coisa (ate mesmo um bot) poderia apagar qualquer objeto assim corrento serios riscos de segurança para o projeto
+5) H) I: Exconder os botões editar e excluir não torna inpossivel para o usuario acessalos, eles podem acessar esses botões por meio do inspecionar assim tornando indispensavel uma proteção extra vinda do backend

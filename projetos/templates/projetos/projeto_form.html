@@ -12,9 +12,13 @@
     </header>
 
     <form class="formulario" method="post">
-
+        {% csrf_token %}
         <!-- Erros gerais: do formulário do projeto e do conjunto de integrantes -->
-        <div class="erros-gerais">
+        {% if form.non_field_errors %}
+            <div class="erros-gerais">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
         </div>
 
         <div class="campo">
@@ -48,7 +52,11 @@
         </div>
 
         <!-- Campo do banner (imagem do projeto), com os seus erros -->
-
+        <div class="campo">
+            {{ form.banner.label }}
+            {{ form.banner }}
+            {{ form.banner.errors }}
+        </div>
         <h2>Integrantes</h2>
         <div class="tabela">
             <table>
@@ -84,3 +92,4 @@
         </div>
     </form>
 {% endblock %}
+

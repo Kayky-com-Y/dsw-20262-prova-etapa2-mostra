@@ -26,7 +26,11 @@
                     Banner do projeto: exibir a imagem cadastrada (com o título no alt).
                     Quando o projeto não tiver banner, manter o bloco abaixo.
                 -->
-                <div class="banner sem-imagem">Projeto sem banner</div>
+                {% if projeto.banner %}
+                    <img src="{{ projeto.banner.url }}" alt="{{ projeto.title }}">
+                {% else %}
+                    <div class="banner sem-imagem">Projeto sem banner</div>
+                {% endif %}
 
                 <h3>{{ projeto.titulo }}</h3>
                 <dl>

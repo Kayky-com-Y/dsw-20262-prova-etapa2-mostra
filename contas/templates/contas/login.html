@@ -11,6 +11,7 @@
 
     <form class="formulario" method="post">
         {{ form.as_div }}
+        {% csrf_token %}
         <input type="hidden" name="next" value="{{ next }}">
         <div class="acoes">
             <button class="botao" type="submit">Entrar</button>
@@ -18,5 +19,5 @@
     </form>
 
     <!-- Leva à página de cadastro de usuário -->
-    <p class="trilha" style="margin-top: 24px;">Não tem conta? <a href="#">Cadastre-se</a></p>
+    <p class="trilha" style="margin-top: 24px;">Não tem conta? <a href="{% url 'contas:signup' %}">Cadastre-se</a></p>
 {% endblock %}
